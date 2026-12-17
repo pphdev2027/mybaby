@@ -1,1 +1,815 @@
 
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Anniversary ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #ffe6ee 0%, #ffd6e5 55%, #ffc9de 100%);
+            font-family: 'Padauk', sans-serif;
+            color: #c92a65;
+            overflow-x: hidden;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Floating pastel hearts & petals background */
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0.45;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.5; }
+            85% { opacity: 0.5; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Top-right Sound Toggle */
+        .sound-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.92);
+            color: #d6336c;
+            font-size: 1.25rem;
+            box-shadow: 0 6px 18px rgba(214, 51, 108, 0.2);
+            cursor: pointer;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .sound-btn:active {
+            transform: scale(0.92);
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 36px 18px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+
+        /* Step 1: Blue Bird on Pink Ribbon */
+        .bird-stage {
+            width: 100%;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+
+        .bird-stage:active {
+            transform: scale(0.97);
+        }
+
+        .bird-svg {
+            width: 190px;
+            height: 150px;
+            animation: birdBob 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 8px 16px rgba(214, 51, 108, 0.15));
+        }
+
+        @keyframes birdBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .bird-stage.tapped .bird-svg {
+            animation: birdHappy 0.6s ease;
+        }
+
+        @keyframes birdHappy {
+            0% { transform: scale(1) rotate(0deg); }
+            40% { transform: scale(1.12) rotate(-6deg); }
+            75% { transform: scale(0.96) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .ribbon-bar {
+            width: 185px;
+            height: 28px;
+            margin-top: -12px;
+            background: linear-gradient(90deg, #f472b6, #ec4899, #f472b6);
+            border-radius: 14px;
+            box-shadow: 0 6px 14px rgba(236, 72, 153, 0.3);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ribbon-clasp {
+            width: 26px;
+            height: 36px;
+            background: linear-gradient(180deg, #f472b6, #db2777);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 8px rgba(219, 39, 119, 0.35);
+        }
+
+        .prompt-text {
+            margin-top: 16px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #c92a65;
+            text-align: center;
+        }
+
+        /* Colorful Happy Anniversary Header */
+        .rainbow-title {
+            font-family: 'Fredoka', 'Padauk', sans-serif;
+            font-size: 2.35rem;
+            font-weight: 700;
+            line-height: 1.15;
+            text-align: center;
+            text-shadow: 0 3px 10px rgba(255, 255, 255, 0.85);
+            letter-spacing: 1px;
+        }
+
+        .rainbow-title span {
+            display: inline-block;
+        }
+
+        /* Step 2 & 3: Scroll Section */
+        .scroll-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .rolled-scroll-trigger {
+            width: 100%;
+            max-width: 380px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.25s ease;
+        }
+
+        .rolled-scroll-trigger:active {
+            transform: scale(0.97);
+        }
+
+        .scroll-roller {
+            width: 100%;
+            height: 38px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 45%, #db2777 100%);
+            box-shadow: 0 6px 14px rgba(219, 39, 119, 0.28);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-roller::before,
+        .scroll-roller::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            width: 16px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ec4899, #f9a8d4, #be185d);
+        }
+
+        .scroll-roller::before { left: -4px; }
+        .scroll-roller::after { right: -4px; }
+
+        .scroll-double-rolled {
+            width: 96%;
+            height: 46px;
+            border-radius: 24px;
+            background: linear-gradient(180deg, #f9a8d4 0%, #f472b6 55%, #db2777 100%);
+            box-shadow: 0 8px 18px rgba(219, 39, 119, 0.32);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -4px;
+        }
+
+        .scroll-heart-tag {
+            background: #ec4899;
+            color: #fff;
+            width: 28px;
+            height: 48px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Unrolled Letter Paper */
+        .unrolled-letter {
+            display: none;
+            width: 100%;
+            max-width: 370px;
+            background: #fff9fb;
+            border-radius: 0 0 22px 22px;
+            padding: 24px 20px 28px;
+            box-shadow: 0 14px 30px rgba(214, 51, 108, 0.18);
+            text-align: center;
+            animation: unrollDown 0.45s ease;
+        }
+
+        .unrolled-letter.open {
+            display: block;
+        }
+
+        @keyframes unrollDown {
+            from { opacity: 0; transform: translateY(-14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .video-pair-row {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 14px;
+        }
+
+        .circle-video-frame {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #f472b6;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
+            background: #1a0912;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+
+        .circle-video-frame:hover,
+        .circle-video-frame.focused {
+            transform: scale(1.07);
+            border-color: #d6336c;
+        }
+
+        .circle-video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .letter-sub-hint {
+            font-size: 1.05rem;
+            color: #c92a65;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .letter-heading-red {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #e0316b;
+            margin-bottom: 12px;
+        }
+
+        .letter-body-my {
+            font-size: 1.12rem;
+            line-height: 1.9;
+            color: #c92a65;
+            font-weight: 700;
+            white-space: pre-line;
+        }
+
+        /* Step 4: Hold-to-Fill Heart Meter */
+        .heart-meter-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 8px;
+        }
+
+        .meter-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #d6336c;
+            line-height: 1.45;
+            margin-bottom: 8px;
+        }
+
+        .meter-subtitle {
+            font-size: 1rem;
+            color: #b56584;
+            margin-bottom: 22px;
+        }
+
+        .hearts-arena {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .side-heart-video {
+            width: 82px;
+            height: 82px;
+            overflow: hidden;
+            flex-shrink: 0;
+            clip-path: path("M41 74 C41 74 6 51 6 25 C6 12 16 4 27 4 C34 4 39 8 41 13 C43 8 48 4 55 4 C66 4 76 12 76 25 C76 51 41 74 41 74 Z");
+            background: #1a0912;
+        }
+
+        .side-heart-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .center-fill-heart {
+            position: relative;
+            width: 170px;
+            height: 155px;
+            flex-shrink: 0;
+        }
+
+        .center-fill-heart svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .hold-pill-btn {
+            background: #ffffff;
+            color: #d6336c;
+            border: none;
+            border-radius: 999px;
+            padding: 13px 28px;
+            font-family: 'Padauk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            box-shadow: 0 8px 22px rgba(214, 51, 108, 0.2);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .hold-pill-btn:active {
+            transform: scale(0.96);
+        }
+
+        .hold-pill-btn.completed {
+            background: linear-gradient(135deg, #f06595, #d6336c);
+            color: #ffffff;
+        }
+
+        .dot-indicator {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #f06595;
+            display: inline-block;
+        }
+
+        .hold-pill-btn.completed .dot-indicator {
+            background: #ffffff;
+        }
+
+        .progress-track {
+            width: 240px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.65);
+            margin-top: 14px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f783ac, #d6336c);
+            transition: width 0.05s linear;
+        }
+
+        /* Locked / Unlocked Links Gate */
+        .links-gate-card {
+            width: 100%;
+            max-width: 390px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            border: 2px dashed rgba(214, 51, 108, 0.35);
+            border-radius: 22px;
+            padding: 20px 18px;
+            text-align: center;
+            transition: all 0.35s ease;
+        }
+
+        .links-gate-card.unlocked {
+            background: rgba(255, 255, 255, 0.95);
+            border-style: solid;
+            border-color: #ec4899;
+            box-shadow: 0 12px 28px rgba(214, 51, 108, 0.22);
+        }
+
+        .gate-status-text {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #b56584;
+            margin-bottom: 14px;
+        }
+
+        .links-gate-card.unlocked .gate-status-text {
+            color: #c92a65;
+        }
+
+        .nav-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-link-btn {
+            display: block;
+            padding: 12px 16px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #f472b6, #db2777);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(219, 39, 119, 0.25);
+            transition: transform 0.2s ease, opacity 0.3s ease;
+        }
+
+        /* Disabled until heart reaches 100% */
+        .links-gate-card:not(.unlocked) .nav-link-btn {
+            pointer-events: none;
+            opacity: 0.42;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .links-gate-card.unlocked .nav-link-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background floating petals & hearts -->
+    <div class="bg-decor" id="bgDecor"></div>
+
+    <!-- Top-right mute/unmute button -->
+    <button class="sound-btn" id="soundToggleBtn" aria-label="Toggle Sound" onclick="toggleSound()">🔇</button>
+
+    <main class="app-container">
+
+        <!-- 1. Blue Bird on Pink Ribbon -->
+        <section class="bird-stage" id="birdStage" onclick="handleBirdTap()">
+            <svg class="bird-svg" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tail feathers -->
+                <path d="M142 108 L184 96 C192 94 195 106 187 110 L146 118 Z" fill="#38bdf8"/>
+                <path d="M142 114 L182 122 C190 124 186 135 178 132 L140 122 Z" fill="#fb7185"/>
+                <!-- Legs -->
+                <path d="M102 128 L98 148 M116 128 L120 148" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                <!-- Body -->
+                <ellipse cx="110" cy="96" rx="44" ry="36" fill="#38bdf8"/>
+                <!-- Cream belly -->
+                <path d="M74 102 C78 124 104 134 128 124 C114 116 96 110 74 102 Z" fill="#fef3c7"/>
+                <!-- Crest feathers -->
+                <path d="M104 60 C98 44 114 42 116 58 C122 46 134 52 124 63 Z" fill="#38bdf8"/>
+                <!-- Beak -->
+                <polygon points="68,84 48,90 68,97" fill="#fbbf24"/>
+                <!-- Eye & blush -->
+                <circle cx="82" cy="83" r="4.5" fill="#1e293b"/>
+                <circle cx="80.5" cy="81.5" r="1.5" fill="#ffffff"/>
+                <ellipse cx="90" cy="92" rx="6" ry="3.5" fill="#fda4af" opacity="0.8"/>
+                <!-- Wing -->
+                <path d="M112 88 C134 64 162 72 152 96 C144 108 122 106 112 88 Z" fill="#7dd3fc"/>
+                <!-- Sparkle star -->
+                <path d="M40 66 L43 74 L51 77 L43 80 L40 88 L37 80 L29 77 L37 74 Z" fill="#facc15"/>
+            </svg>
+            <div class="ribbon-bar">
+                <div class="ribbon-clasp">♡</div>
+            </div>
+            <p class="prompt-text">ငှက်ကလေးကို ထိကြည့်ပါ ♡</p>
+        </section>
+
+        <!-- 2. Colorful Happy Anniversary + Rolled Scroll -->
+        <section class="scroll-wrapper">
+            <h1 class="rainbow-title" aria-label="Happy Anniversary">
+                <span style="color:#ec4899;">H</span><span style="color:#f59e0b;">a</span><span style="color:#10b981;">p</span><span style="color:#3b82f6;">p</span><span style="color:#a855f7;">y</span><br>
+                <span style="color:#6366f1;">A</span><span style="color:#ec4899;">n</span><span style="color:#f59e0b;">n</span><span style="color:#10b981;">i</span><span style="color:#3b82f6;">v</span><span style="color:#a855f7;">e</span><span style="color:#ec4899;">r</span><span style="color:#f59e0b;">s</span><span style="color:#10b981;">a</span><span style="color:#3b82f6;">r</span><span style="color:#ec4899;">y</span>
+            </h1>
+
+            <div class="rolled-scroll-trigger" id="scrollTrigger" onclick="toggleScroll()">
+                <div class="scroll-roller"></div>
+                <div class="scroll-double-rolled">
+                    <div class="scroll-heart-tag">♡</div>
+                </div>
+                <p class="prompt-text" id="scrollPromptText">စာရွက်လိပ်လေးကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ 💌</p>
+            </div>
+
+            <!-- 3. Unrolled Scroll Content with Video -->
+            <div class="unrolled-letter" id="unrolledLetter">
+                <div class="video-pair-row">
+                    <div class="circle-video-frame" id="vidCircle1" onclick="focusVideoFrame('vidCircle1')">
+                        <video class="intro-vid" src="https://github.com/pphdev2027/mybaby/raw/refs/heads/main/Intro.mp4.mp4" autoplay muted loop playsinline></video>
+                    </div>
+                    <div class="circle-video-frame" id="vidCircle2" onclick="focusVideoFrame('vidCircle2')">
+                        <video class="intro-vid" src="https://github.com/pphdev2027/mybaby/raw/refs/heads/main/Intro.mp4.mp4" autoplay muted loop playsinline></video>
+                    </div>
+                </div>
+
+                <p class="letter-sub-hint">ဗီဒီယိုလေးတွေ အလိုလျောက် ဆက်ဖွင့်နေပါတယ် ♡</p>
+                <div class="letter-heading-red">happy anniversary ပါဘေဘီရေ</div>
+                <p class="letter-body-my">ဒီနေ့ဆိုရင်ကိုကိုတိုချစ်လာခဲ့ကြတာ..
+1 လပြည့်ခဲ့ပါပြီ...နော်
+နောင်နှစ်များစွာတိုင်အောင်လည်း....
+ဒီထပ်မကပိုတဲ့အချစ်တွေနဲ့ဆက်ချစ်သွားကြအုံးမှာပါဗျာ...
+ဝေးနေတဲ့အချိန်တွေတိုင်း.....
+အလုပ်တွေအများကြီးကြိုစားလုပ်နေပါတယ်..
+ကြိုးစားနေသမျှ အရာအားလုံးက....
+ကိုယ့်အမျိုးသမီးလေး...လိုတရလေးဖြစ်ဖို..
+ကိုကိုအလုပ်တွေအများကြီးကြိုးစားလုပ်နေပါတယ်..
+ဝေးနေတဲ့အချိန်လေးမှာ....
+ကိုကိုစကားနားထောင်ပီး...ကျန်းမာရေးအထူးဂရုစိုက်ဖို..
+မှာချင်တယ်.. နော် ဘေဘီ....
+အရမ်းလည်းချစ်ရသလို...စိတ်မချလည်းဖြစ်နေရပါကြောင်း။
+ကိုကိုနဲ့အတူ အေးအေးချမ်းချမ်း ရှေ့ဆက်ပြီး
+ ကိုကို နဲ့ ဘေဘီ အတူတူ ဖန်တီးယူကြမယ့် ဘဝလေးက တကယ်ကို လှပနေမှာပါ..</p>
+            </div>
+        </section>
+
+        <!-- 4. Hold-to-Fill Heart Meter -->
+        <section class="heart-meter-section">
+            <h2 class="meter-title">နှလုံးသားလေး ပြည့်သွားအောင် ဖိထားပေးပါ</h2>
+            <p class="meter-subtitle">Press &amp; hold anywhere on the screen</p>
+
+            <div class="hearts-arena">
+                <div class="side-heart-video">
+                    <video class="intro-vid" src="https://github.com/pphdev2027/mybaby/raw/refs/heads/main/Intro.mp4.mp4" autoplay muted loop playsinline></video>
+                </div>
+
+                <div class="center-fill-heart">
+                    <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <clipPath id="bigHeartClip">
+                                <path d="M60 102 C60 102 10 69 10 34 C10 16 23 6 38 6 C48 6 56 12 60 19 C64 12 72 6 82 6 C97 6 110 16 110 34 C110 69 60 102 60 102 Z"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Inner soft background -->
+                        <path d="M60 102 C60 102 10 69 10 34 C10 16 23 6 38 6 C48 6 56 12 60 19 C64 12 72 6 82 6 C97 6 110 16 110 34 C110 69 60 102 60 102 Z"
+                              fill="rgba(255,255,255,0.45)"/>
+                        <!-- Liquid fill rising from bottom -->
+                        <g clip-path="url(#bigHeartClip)">
+                            <rect id="heartFillRect" x="0" y="110" width="120" height="110" fill="#f06595"/>
+                        </g>
+                        <!-- Pink heart outline -->
+                        <path d="M60 102 C60 102 10 69 10 34 C10 16 23 6 38 6 C48 6 56 12 60 19 C64 12 72 6 82 6 C97 6 110 16 110 34 C110 69 60 102 60 102 Z"
+                              fill="none" stroke="#f06595" stroke-width="3.5"/>
+                    </svg>
+                </div>
+
+                <div class="side-heart-video">
+                    <video class="intro-vid" src="https://github.com/pphdev2027/mybaby/raw/refs/heads/main/Intro.mp4.mp4" autoplay muted loop playsinline></video>
+                </div>
+            </div>
+
+            <button class="hold-pill-btn" id="holdPillBtn" type="button">
+                <span class="dot-indicator"></span>
+                <span id="holdBtnLabel">Screen ကို ဖိထားပါ • 0%</span>
+            </button>
+
+            <div class="progress-track">
+                <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+        </section>
+
+        <!-- Links Gate: Locked until heart reaches 100% -->
+        <section class="links-gate-card" id="linksGateCard">
+            <p class="gate-status-text" id="gateStatusText">
+                🔒 နှလုံးသား 100% ပြည့်သွားမှ အောက်က link တွေကို နှိပ်လို့ရပါမယ်
+            </p>
+            <div class="nav-links-list">
+                <a class="nav-link-btn" href="https://anniversarymybabymee.duckdns.org/homepassword.html">
+                    🔐 Home Password
+                </a>
+                <a class="nav-link-btn" href="https://anniversarymybabymee.duckdns.org/game.html">
+                    🎮 Mini Game
+                </a>
+                <a class="nav-link-btn" href="https://raw.githubusercontent.com/pphdev2027/mybaby/refs/heads/main/myloveday.html">
+                    💖 My Love Day
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* Auto-play all intro videos continuously */
+        function playAllIntroVideos() {
+            const vids = document.querySelectorAll('.intro-vid');
+            vids.forEach(v => {
+                v.loop = true;
+                v.playsInline = true;
+                v.muted = isMuted;
+                if (v.paused) {
+                    v.play().catch(() => {});
+                }
+            });
+        }
+
+        /* Background floating decor */
+        (function initDecor() {
+            const decor = document.getElementById('bgDecor');
+            const symbols = ['♡', '✿', '❀', '♥'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-item';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = (Math.random() * 100) + '%';
+                el.style.fontSize = (14 + Math.random() * 14) + 'px';
+                el.style.color = i % 2 === 0 ? '#f472b6' : '#ffffff';
+                el.style.animationDuration = (9 + Math.random() * 8) + 's';
+                el.style.animationDelay = (-Math.random() * 10) + 's';
+                decor.appendChild(el);
+            }
+        })();
+
+        /* Sound toggle for intro videos */
+        let isMuted = true;
+        function toggleSound() {
+            isMuted = !isMuted;
+            playAllIntroVideos();
+            document.getElementById('soundToggleBtn').textContent = isMuted ? '🔇' : '🔊';
+        }
+
+        /* Bird tap reaction */
+        function handleBirdTap() {
+            const stage = document.getElementById('birdStage');
+            stage.classList.remove('tapped');
+            void stage.offsetWidth;
+            stage.classList.add('tapped');
+            playAllIntroVideos();
+            confetti({
+                particleCount: 25,
+                spread: 55,
+                origin: { y: 0.25 },
+                colors: ['#f472b6', '#fbcfe8', '#fde047']
+            });
+        }
+
+        /* Scroll unroll toggle */
+        let isScrollOpen = false;
+        function toggleScroll() {
+            isScrollOpen = !isScrollOpen;
+            const letter = document.getElementById('unrolledLetter');
+            const prompt = document.getElementById('scrollPromptText');
+            if (isScrollOpen) {
+                letter.classList.add('open');
+                prompt.textContent = 'စာရွက်လိပ်လေးကို ပြန်လိပ်ရန် နှိပ်ပါ 💌';
+            } else {
+                letter.classList.remove('open');
+                prompt.textContent = 'စာရွက်လိပ်လေးကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ 💌';
+            }
+            playAllIntroVideos();
+        }
+
+        function focusVideoFrame(id) {
+            document.querySelectorAll('.circle-video-frame').forEach(el => el.classList.remove('focused'));
+            const frame = document.getElementById(id);
+            if (frame) {
+                frame.classList.add('focused');
+            }
+            playAllIntroVideos();
+        }
+
+        /* Hold anywhere on screen to fill heart up to 100% */
+        let fillPercent = 0;
+        let isHolding = false;
+        let isCompleted = false;
+        let fillInterval = null;
+
+        const heartFillRect = document.getElementById('heartFillRect');
+        const holdBtnLabel = document.getElementById('holdBtnLabel');
+        const holdPillBtn = document.getElementById('holdPillBtn');
+        const progressBarFill = document.getElementById('progressBarFill');
+        const linksGateCard = document.getElementById('linksGateCard');
+        const gateStatusText = document.getElementById('gateStatusText');
+
+        function updateHeartUI() {
+            const clamped = Math.max(0, Math.min(100, fillPercent));
+            const rounded = Math.floor(clamped);
+
+            const yPos = 110 - (clamped / 100) * 110;
+            heartFillRect.setAttribute('y', yPos.toFixed(2));
+            progressBarFill.style.width = clamped + '%';
+
+            if (clamped >= 100) {
+                isCompleted = true;
+                holdPillBtn.classList.add('completed');
+                holdBtnLabel.textContent = 'ပြည့်သွားပါပြီ ❤️';
+                linksGateCard.classList.add('unlocked');
+                gateStatusText.textContent = '✨ နှလုံးသား ပြည့်သွားပါပြီ! အောက်က link တွေကို နှိပ်လို့ရပါပြီ ♡';
+                confetti({
+                    particleCount: 95,
+                    spread: 80,
+                    origin: { y: 0.65 },
+                    colors: ['#f472b6', '#ec4899', '#ffffff', '#fb7185']
+                });
+            } else if (!isCompleted) {
+                holdBtnLabel.textContent = `Screen ကို ဖိထားပါ • ${rounded}%`;
+            }
+        }
+
+        function startHolding(e) {
+            playAllIntroVideos();
+            if (isCompleted) return;
+            if (e.target.closest('.sound-btn') || e.target.closest('a.nav-link-btn')) return;
+
+            isHolding = true;
+
+            if (!fillInterval) {
+                fillInterval = setInterval(() => {
+                    if (isHolding && !isCompleted) {
+                        fillPercent += 2.2;
+                        if (fillPercent >= 100) {
+                            fillPercent = 100;
+                            clearInterval(fillInterval);
+                            fillInterval = null;
+                        }
+                        updateHeartUI();
+                    }
+                }, 35);
+            }
+        }
+
+        function stopHolding() {
+            isHolding = false;
+            if (fillInterval) {
+                clearInterval(fillInterval);
+                fillInterval = null;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            playAllIntroVideos();
+            setInterval(playAllIntroVideos, 1500);
+        });
+        window.addEventListener('pointerdown', startHolding, { passive: true });
+        window.addEventListener('touchstart', playAllIntroVideos, { passive: true });
+        window.addEventListener('pointerup', stopHolding);
+        window.addEventListener('pointercancel', stopHolding);
+        window.addEventListener('blur', stopHolding);
+    </script>
+</body>
+</html>
