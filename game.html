@@ -1,1 +1,925 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Koko ❤️ Baby | Neon Love Claw</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
 
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 18% 14%, rgba(255, 56, 140, 0.36), transparent 42%),
+                radial-gradient(circle at 86% 22%, rgba(168, 85, 247, 0.34), transparent 45%),
+                radial-gradient(circle at 50% 92%, rgba(251, 191, 36, 0.24), transparent 52%),
+                linear-gradient(165deg, #12051c 0%, #24082e 55%, #110418 100%);
+            font-family: 'Fredoka', 'Padauk', sans-serif;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 12px 16px;
+            overflow: hidden;
+        }
+
+        .twinkle-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .spark-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 10px #ff4da6, 0 0 22px #ffd166;
+            animation: blinkStar 2.4s infinite ease-in-out;
+        }
+
+        @keyframes blinkStar {
+            0%, 100% { opacity: 0.25; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.35); }
+        }
+
+        /* Top HUD */
+        .top-hud {
+            width: 100%;
+            max-width: 430px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .couple-tag {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 110, 180, 0.55);
+            backdrop-filter: blur(10px);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ffd6eb;
+            box-shadow: 0 0 18px rgba(255, 56, 140, 0.25);
+        }
+
+        .back-link {
+            text-decoration: none;
+            background: linear-gradient(135deg, #ff388c, #a855f7);
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(255, 56, 140, 0.4);
+        }
+
+        /* Arcade Machine */
+        .machine-wrapper {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            margin: 6px 0;
+            z-index: 5;
+        }
+
+        .machine-wrapper.shaking {
+            animation: machineShake 0.45s ease;
+        }
+
+        @keyframes machineShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-1deg); }
+            40% { transform: translateX(8px) rotate(1deg); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+
+        .smiling-star {
+            position: absolute;
+            top: -18px;
+            width: 82px;
+            height: 82px;
+            z-index: 7;
+            filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.7));
+            animation: starBob 2.6s ease-in-out infinite;
+        }
+
+        @keyframes starBob {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-4px) rotate(3deg); }
+        }
+
+        .machine-roof {
+            width: 100%;
+            height: 46px;
+            background: linear-gradient(90deg, #ff2e88, #c026d3, #ff2e88);
+            border-radius: 22px 22px 0 0;
+            border: 3px solid rgba(255, 220, 240, 0.75);
+            border-bottom: none;
+            position: relative;
+            z-index: 4;
+            box-shadow: 0 0 24px rgba(255, 46, 136, 0.45);
+        }
+
+        .scallop-trim {
+            display: flex;
+            width: 100%;
+            position: absolute;
+            bottom: -13px;
+            left: 0;
+            justify-content: space-around;
+        }
+
+        .scallop {
+            width: 42px;
+            height: 22px;
+            background: #fff1f8;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 4px 10px rgba(255, 46, 136, 0.35);
+        }
+
+        .machine-chamber {
+            width: 96%;
+            height: 300px;
+            background: linear-gradient(180deg, rgba(45, 14, 72, 0.85) 0%, rgba(92, 24, 110, 0.78) 100%);
+            border-left: 8px solid rgba(255, 255, 255, 0.88);
+            border-right: 8px solid rgba(255, 255, 255, 0.88);
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 35px rgba(255, 77, 166, 0.32);
+        }
+
+        .bg-star {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.8;
+            pointer-events: none;
+            text-shadow: 0 0 12px currentColor;
+        }
+
+        .claw-rail {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+            transition: left 0.1s linear;
+        }
+
+        .claw-wire {
+            width: 4px;
+            height: 30px;
+            background: linear-gradient(180deg, #e5e7eb, #facc15);
+            transition: height 0.55s ease-in-out;
+        }
+
+        .claw-head {
+            width: 48px;
+            height: 36px;
+            position: relative;
+        }
+
+        .claw-arm {
+            position: absolute;
+            top: 4px;
+            width: 6px;
+            height: 28px;
+            background: #f3f4f6;
+            border-radius: 4px;
+            transform-origin: top center;
+            transition: transform 0.25s ease;
+        }
+
+        .claw-arm.left { left: 10px; transform: rotate(28deg); }
+        .claw-arm.right { right: 10px; transform: rotate(-28deg); }
+
+        .claw-rail.grabbing .claw-arm.left { transform: rotate(6deg); }
+        .claw-rail.grabbing .claw-arm.right { transform: rotate(-6deg); }
+
+        .grabbed-capsule-holder {
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+        }
+
+        .grabbed-capsule-holder.show { display: block; }
+
+        .capsules-floor {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            right: 8px;
+            height: 108px;
+            pointer-events: none;
+        }
+
+        .capsule-ball {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.35), 0 6px 12px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .capsule-top {
+            width: 100%;
+            height: 50%;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .capsule-bottom {
+            width: 100%;
+            height: 50%;
+        }
+
+        .machine-base {
+            width: 100%;
+            background: linear-gradient(90deg, #db2777, #ec4899, #db2777);
+            border-radius: 0 0 10px 10px;
+            padding: 11px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 2px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .counter-screen {
+            background: #14071d;
+            color: #fde047;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 2px solid #f9a8d4;
+            box-shadow: 0 0 12px rgba(253, 224, 71, 0.35);
+        }
+
+        .mini-joystick {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff, #f43f5e);
+            box-shadow: 0 4px 0 #881337;
+        }
+
+        .machine-bottom-body {
+            width: 96%;
+            height: 76px;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            border-radius: 0 0 18px 18px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .prize-chute {
+            width: 76px;
+            height: 52px;
+            background: #3b0764;
+            border: 4px solid #fdf4ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+        }
+
+        .base-note {
+            color: #f0fdfa;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-align: right;
+            line-height: 1.38;
+        }
+
+        /* Neon Control Dock */
+        .control-dock {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(38, 10, 56, 0.88);
+            border: 2px solid rgba(255, 110, 180, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 26px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(255, 46, 136, 0.3);
+            z-index: 10;
+        }
+
+        .ctrl-group-move {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .arrow-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #fff, #fce7f3);
+            color: #db2777;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #be185d;
+        }
+
+        .arrow-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #be185d;
+        }
+
+        .drop-btn-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-chip {
+            background: rgba(255, 255, 255, 0.15);
+            color: #4ade80;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.6px;
+        }
+
+        .status-chip.busy { color: #facc15; }
+
+        .drop-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 3px solid #fef08a;
+            background: linear-gradient(135deg, #ff2e88, #f59e0b);
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 46, 136, 0.65), 0 4px 0 #9d174d;
+        }
+
+        .drop-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #9d174d;
+        }
+
+        .dock-right-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .small-dock-btn {
+            border: none;
+            background: linear-gradient(135deg, #fff, #fae8ff);
+            color: #9d174d;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .count-dot {
+            background: #db2777;
+            color: #ffffff;
+            font-size: 0.68rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+
+        /* Romantic Popup Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 3, 22, 0.72);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .prize-card {
+            width: 100%;
+            max-width: 360px;
+            background: linear-gradient(165deg, #240933, #3a0d47);
+            border: 2px solid #ff5ca8;
+            border-radius: 26px;
+            padding: 22px 20px 20px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 0 35px rgba(255, 64, 150, 0.45);
+            animation: cardPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes cardPop {
+            from { opacity: 0; transform: scale(0.84) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .pull-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .lucky-badge {
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: #451a03;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .stars-row {
+            color: #fde047;
+            font-size: 0.9rem;
+        }
+
+        .prize-headline {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffd6eb;
+            margin-bottom: 10px;
+        }
+
+        .prize-photo-box {
+            width: 118px;
+            height: 118px;
+            margin: 0 auto 12px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(255, 56, 140, 0.25), rgba(168, 85, 247, 0.28));
+            border: 2px solid rgba(255, 166, 214, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.1rem;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 56, 140, 0.35);
+        }
+
+        .prize-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .note-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #f9a8d4;
+            margin-bottom: 6px;
+        }
+
+        .prize-message {
+            font-family: 'Padauk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.75;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .done-btn {
+            background: linear-gradient(135deg, #ff2e88, #f59e0b);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 30px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 46, 136, 0.55);
+        }
+
+        .collection-list {
+            max-height: 290px;
+            overflow-y: auto;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 12px 0 16px;
+        }
+
+        .collection-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 130, 190, 0.45);
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .collection-emoji {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .collection-text {
+            font-family: 'Padauk', sans-serif;
+            font-size: 0.92rem;
+            color: #fce7f3;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="twinkle-layer" id="twinkleLayer"></div>
+
+    <div class="top-hud">
+        <div class="couple-tag">✨ Koko ❤️ Baby</div>
+        <a class="back-link" href="index.html">← Home</a>
+    </div>
+
+    <div class="machine-wrapper" id="machineWrapper">
+        <svg class="smiling-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,4 63,34 96,38 71,60 78,92 50,76 22,92 29,60 4,38 37,34"
+                     fill="#fef08a" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="38" cy="48" r="4" fill="#374151"/>
+            <circle cx="62" cy="48" r="4" fill="#374151"/>
+            <ellipse cx="32" cy="54" rx="4" ry="2.2" fill="#fb7185" opacity="0.7"/>
+            <ellipse cx="68" cy="54" rx="4" ry="2.2" fill="#fb7185" opacity="0.7"/>
+            <path d="M43 56 Q50 63 57 56" fill="none" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <div class="machine-roof">
+            <div class="scallop-trim">
+                <div class="scallop"></div><div class="scallop"></div><div class="scallop"></div>
+                <div class="scallop"></div><div class="scallop"></div><div class="scallop"></div>
+            </div>
+        </div>
+
+        <div class="machine-chamber">
+            <span class="bg-star" style="top:36px; left:24px; color:#fde047;">★</span>
+            <span class="bg-star" style="top:84px; right:30px; color:#2dd4bf;">★</span>
+            <span class="bg-star" style="top:134px; left:54px; color:#ff6ec7;">★</span>
+
+            <div class="claw-rail" id="clawRail">
+                <div class="claw-wire" id="clawWire"></div>
+                <div class="claw-head">
+                    <div class="claw-arm left"></div>
+                    <div class="claw-arm right"></div>
+                    <div class="grabbed-capsule-holder" id="grabbedCapsule">
+                        <div class="capsule-ball" style="position:relative; width:42px; height:42px;">
+                            <div class="capsule-top"></div>
+                            <div class="capsule-bottom" id="grabbedColor" style="background:#ff388c;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="capsules-floor" id="capsulesFloor"></div>
+        </div>
+
+        <div class="machine-base">
+            <div class="counter-screen" id="remainingCount">12</div>
+            <div class="mini-joystick"></div>
+        </div>
+
+        <div class="machine-bottom-body">
+            <div class="prize-chute">💖</div>
+            <div class="base-note">
+                Koko ❤️ Baby<br>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="control-dock">
+        <div class="ctrl-group-move">
+            <button class="arrow-btn" onclick="moveClaw(-12)" aria-label="Move Left">◀</button>
+            <button class="arrow-btn" onclick="moveClaw(12)" aria-label="Move Right">▶</button>
+        </div>
+
+        <div class="drop-btn-wrap">
+            <span class="status-chip" id="statusChip">● READY</span>
+            <button class="drop-btn" id="dropBtn" onclick="dropClaw()" aria-label="Drop Claw">↓</button>
+        </div>
+
+        <div class="dock-right-btns">
+            <button class="small-dock-btn" onclick="shakeMachine()">〰 Shake</button>
+            <button class="small-dock-btn" onclick="openCollection()">
+                ♥ Vault <span class="count-dot" id="collectionCount">0</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="prizeModal">
+        <div class="prize-card">
+            <div class="pull-meta">
+                <span class="lucky-badge">KOKO ❤️ BABY</span>
+                <span class="stars-row" id="prizeStars">★★★★★</span>
+            </div>
+            <div class="prize-headline">You Caught a Capsule!</div>
+            <div class="prize-photo-box" id="prizeVisual">💖</div>
+            <div class="note-label">LOVE NOTE FOR BABY</div>
+            <p class="prize-message" id="prizeMessage"></p>
+            <button class="done-btn" onclick="closePrizeModal()">★ Done</button>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="collectionModal">
+        <div class="prize-card">
+            <div class="prize-headline">💖 Koko & Baby Love Vault</div>
+            <div class="collection-list" id="collectionList">
+                <p style="text-align:center; color:#e9d5ff; font-size:0.92rem;">
+                    Capsule လေးတွေ ဖမ်းကြည့်ပါဦးနော် ဘေဘီ 🎁
+                </p>
+            </div>
+            <button class="done-btn" onclick="closeCollectionModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        /* Twinkling background dots */
+        (function initStars() {
+            const layer = document.getElementById("twinkleLayer");
+            for (let i = 0; i < 22; i++) {
+                const dot = document.createElement("span");
+                dot.className = "spark-dot";
+                const size = 3 + Math.random() * 4;
+                dot.style.width = size + "px";
+                dot.style.height = size + "px";
+                dot.style.left = Math.random() * 100 + "%";
+                dot.style.top = Math.random() * 100 + "%";
+                dot.style.animationDelay = (Math.random() * 2.5) + "s";
+                layer.appendChild(dot);
+            }
+        })();
+
+        const capsulesData = [
+            {
+                color: "#ff388c",
+                emoji: "🥰",
+                stars: "★★★★★",
+                image: "",
+                text: "koko ရဲ့ ဘဝမှာ baby လေးရှိနေလို့ နေ့ရက်တိုင်းက အရမ်းလှပနေတာ။ အရမ်းချစ်တယ်နော် 💖"
+            },
+            {
+                color: "#2dd4bf",
+                emoji: "🎆",
+                stars: "★★★★★",
+                image: "",
+                text: "ဒီနှစ်ကုန် New Year ညကျရင် koko နဲ့ baby လက်ချင်းချိတ်ပြီး နှစ်သစ်ကို အတူတူ ကြိုဆိုကြမယ်နော် ✨"
+            },
+            {
+                color: "#facc15",
+                emoji: "🏡",
+                stars: "★★★★★",
+                image: "",
+                text: "နှစ်ကုန်မှာ အတူတူနေရမယ့် နေ့ရက်လေးကို koko ရင်ခုန်စွာနဲ့ နေ့တိုင်း ရေတွက်နေတယ် baby ရေ 🫶"
+            },
+            {
+                color: "#c084fc",
+                emoji: "😘",
+                stars: "★★★★★",
+                image: "",
+                text: "ဝေးနေတဲ့ရက်တွေတိုင်း baby ကို အရမ်းလွမ်းတယ်။ နှစ်ကုန်ရင်တော့ အနားမှာ တစ်နေကုန် ချွဲခွင့်ပေးနော် 💋"
+            },
+            {
+                color: "#fb923c",
+                emoji: "🥂",
+                stars: "★★★★☆",
+                image: "",
+                text: "နှစ်ကုန်အားလပ်ရက်လေးမှာ koko နဲ့ baby အတူတူ စားသောက်ပြီး ပျော်ရွှင်စရာ အမှတ်တရတွေ ဖန်တီးကြမယ် 🥂"
+            },
+            {
+                color: "#60a5fa",
+                emoji: "🫂",
+                stars: "★★★★★",
+                image: "",
+                text: "နှစ်ကုန် အအေးပိုင်းညလေးတွေမှာ koko ရဲ့ ရင်ခွင်နွေးနွေးလေးထဲ baby နွေးနွေးထွေးထွေး ဝင်နေလို့ရပြီနော် 🫂"
+            },
+            {
+                color: "#fb7185",
+                emoji: "💕",
+                stars: "★★★★★",
+                image: "",
+                text: "koko ကြိုးစားနေသမျှ အရာအားလုံးက baby လိုတရလေးဖြစ်ဖို့နဲ့ နှစ်ကုန်မှာ အတူတူ အေးအေးချမ်းချမ်း နေရဖို့ပါပဲ 💕"
+            },
+            {
+                color: "#34d399",
+                emoji: "🌙",
+                stars: "★★★★☆",
+                image: "",
+                text: "ညတိုင်း koko အိပ်ခါနီး baby ကို သတိရတယ်။ နှစ်ကုန်ရင် ဘေးချင်းကပ်ပြီး လုံခြုံနွေးထွေးစွာ အိပ်ကြမယ်နော် 🌙"
+            },
+            {
+                color: "#a78bfa",
+                emoji: "💍",
+                stars: "★★★★★",
+                image: "",
+                text: "၁ လပြည့် အမှတ်တရလေးကနေ နှစ်ပေါင်းများစွာတိုင်အောင် koko နဲ့ baby ဘယ်တော့မှ လက်မလွှတ်ကြေးနော် ♾️"
+            },
+            {
+                color: "#f43f5e",
+                emoji: "📸",
+                stars: "★★★★☆",
+                image: "",
+                text: "နှစ်ကုန်ရင် koko နဲ့ baby အတူတူ ဓာတ်ပုံလှလှလေးတွေ အများကြီး ရိုက်ပြီး အမှတ်တရ သိမ်းထားကြမယ် 📸"
+            },
+            {
+                color: "#38bdf8",
+                emoji: "🌸",
+                stars: "★★★★★",
+                image: "",
+                text: "baby ရဲ့ အပြုံးလေးတစ်ချက်နဲ့ koko ရဲ့ ပင်ပန်းမှုတွေ အကုန်ပျောက်သွားတယ်။ ကျန်းမာရေး ဂရုစိုက်ပါနော် 🌸"
+            },
+            {
+                color: "#fbbf24",
+                emoji: "❤️",
+                stars: "★★★★★",
+                image: "",
+                text: "ဒီနှစ်ကုန်မှာ koko နဲ့ baby အတူတူနေပြီး ဘဝသစ်လေးကို အတူတူ ပျော်ပျော်ရွှင်ရွှင် ဆက်လျှောက်ကြမယ် ❤️"
+            }
+        ];
+
+        let clawPos = 50;
+        let isBusy = false;
+        let remainingPool = [...capsulesData];
+        let caughtList = [];
+
+        const clawRail = document.getElementById("clawRail");
+        const clawWire = document.getElementById("clawWire");
+        const grabbedCapsule = document.getElementById("grabbedCapsule");
+        const grabbedColor = document.getElementById("grabbedColor");
+        const statusChip = document.getElementById("statusChip");
+        const remainingCountEl = document.getElementById("remainingCount");
+        const collectionCountEl = document.getElementById("collectionCount");
+
+        function renderCapsulesFloor() {
+            const floor = document.getElementById("capsulesFloor");
+            floor.innerHTML = "";
+            const totalToShow = Math.min(remainingPool.length, 10);
+            for (let i = 0; i < totalToShow; i++) {
+                const cap = document.createElement("div");
+                cap.className = "capsule-ball";
+                const leftPct = 4 + (i % 5) * 19 + (i >= 5 ? 8 : 0);
+                const bottomPx = i >= 5 ? 40 : 4;
+                cap.style.left = leftPct + "%";
+                cap.style.bottom = bottomPx + "px";
+                cap.innerHTML = `<div class="capsule-top"></div><div class="capsule-bottom" style="background:${remainingPool[i].color};"></div>`;
+                floor.appendChild(cap);
+            }
+            remainingCountEl.textContent = remainingPool.length;
+        }
+
+        function setStatus(label, busy) {
+            statusChip.textContent = "● " + label;
+            statusChip.classList.toggle("busy", busy);
+        }
+
+        function moveClaw(delta) {
+            if (isBusy) return;
+            clawPos = Math.max(14, Math.min(86, clawPos + delta));
+            clawRail.style.left = clawPos + "%";
+        }
+
+        function shakeMachine() {
+            const wrapper = document.getElementById("machineWrapper");
+            wrapper.classList.remove("shaking");
+            void wrapper.offsetWidth;
+            wrapper.classList.add("shaking");
+            if (!isBusy && remainingPool.length > 0) {
+                remainingPool.sort(() => Math.random() - 0.5);
+                renderCapsulesFloor();
+            }
+        }
+
+        function dropClaw() {
+            if (isBusy) return;
+            if (remainingPool.length === 0) {
+                remainingPool = [...capsulesData];
+                renderCapsulesFloor();
+            }
+            isBusy = true;
+            setStatus("LOWERING", true);
+            clawWire.style.height = "210px";
+
+            setTimeout(() => {
+                clawRail.classList.add("grabbing");
+                const pickIndex = Math.floor(Math.random() * remainingPool.length);
+                const caught = remainingPool.splice(pickIndex, 1)[0];
+
+                grabbedColor.style.background = caught.color;
+                grabbedCapsule.classList.add("show");
+                renderCapsulesFloor();
+
+                setTimeout(() => {
+                    setStatus("OPENING", true);
+                    clawWire.style.height = "30px";
+
+                    setTimeout(() => {
+                        clawRail.classList.remove("grabbing");
+                        grabbedCapsule.classList.remove("show");
+                        caughtList.push(caught);
+                        collectionCountEl.textContent = caughtList.length;
+                        showPrizeModal(caught);
+                        isBusy = false;
+                        setStatus("READY", false);
+                    }, 600);
+                }, 320);
+            }, 600);
+        }
+
+        function showPrizeModal(item) {
+            document.getElementById("prizeStars").textContent = item.stars;
+            document.getElementById("prizeMessage").textContent = item.text;
+            const visual = document.getElementById("prizeVisual");
+            if (item.image) {
+                visual.innerHTML = `<img src="${item.image}" alt="Koko & Baby">`;
+            } else {
+                visual.textContent = item.emoji;
+            }
+            document.getElementById("prizeModal").classList.add("open");
+            confetti({
+                particleCount: 95,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ["#ff388c", "#fde047", "#2dd4bf", "#ffffff"]
+            });
+        }
+
+        function closePrizeModal() {
+            document.getElementById("prizeModal").classList.remove("open");
+        }
+
+        function openCollection() {
+            const listEl = document.getElementById("collectionList");
+            if (caughtList.length === 0) {
+                listEl.innerHTML = `<p style="text-align:center; color:#e9d5ff; font-size:0.92rem;">Capsule လေးတွေ ဖမ်းကြည့်ပါဦးနော် ဘေဘီ 🎁</p>`;
+            } else {
+                listEl.innerHTML = caughtList.map(c => `
+                    <div class="collection-item">
+                        <div class="collection-emoji">${c.emoji}</div>
+                        <div class="collection-text">${c.text}</div>
+                    </div>
+                `).join("");
+            }
+            document.getElementById("collectionModal").classList.add("open");
+        }
+
+        function closeCollectionModal() {
+            document.getElementById("collectionModal").classList.remove("open");
+        }
+
+        renderCapsulesFloor();
+    </script>
+</body>
+</html>
